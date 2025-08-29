@@ -56,46 +56,46 @@
         .split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br/>')}</p>`).join('');
     }
 
-    function renderPosts(){
-      const q = searchEl.value.trim().toLowerCase();
-      const mode = sortEl.value;
-      let list = posts.filter(p => p.status === 'published' || adminMode);
-      if(q){
-        list = list.filter(p => p.title.toLowerCase().includes(q) || (p.tags||[]).join(',').toLowerCase().includes(q));
-      }
-      if(mode==='newest') list.sort((a,b)=> b.createdAt - a.createdAt);
-      if(mode==='oldest') list.sort((a,b)=> a.createdAt - b.createdAt);
-      if(mode==='title') list.sort((a,b)=> a.title.localeCompare(b.title,'zh-Hant'));
+    // function renderPosts(){
+    //   const q = searchEl.value.trim().toLowerCase();
+    //   const mode = sortEl.value;
+    //   let list = posts.filter(p => p.status === 'published' || adminMode);
+    //   if(q){
+    //     list = list.filter(p => p.title.toLowerCase().includes(q) || (p.tags||[]).join(',').toLowerCase().includes(q));
+    //   }
+    //   if(mode==='newest') list.sort((a,b)=> b.createdAt - a.createdAt);
+    //   if(mode==='oldest') list.sort((a,b)=> a.createdAt - b.createdAt);
+    //   if(mode==='title') list.sort((a,b)=> a.title.localeCompare(b.title,'zh-Hant'));
 
-      postsEl.innerHTML = list.map(p => `
-        <article class="card post">
-          ${p.cover? `<img src="${p.cover}" alt="${p.title}"/>`: ''}
-          <h3 style="margin:0">${p.title}${p.status==='draft'? ' <span class="tag">Draft</span>':''}</h3>
-          <div class="meta">${formatDate(p.createdAt)} ・ ${(p.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join(' ')}</div>
-          <div>${mdLite(p.content||'')}</div>
-          ${adminMode ? `
-            <div style="display:flex; gap:8px; margin-top:6px">
-              <button class="btn" data-edit="${p.id}">編輯</button>
-              <button class="btn" data-del="${p.id}">刪除</button>
-              <button class="btn" data-toggle-status="${p.id}">${p.status==='published'?'設為 Draft':'發佈'}</button>
-            </div>`: ''}
-        </article>
-      `).join('');
+    //   postsEl.innerHTML = list.map(p => `
+    //     <article class="card post">
+    //       ${p.cover? `<img src="${p.cover}" alt="${p.title}"/>`: ''}
+    //       <h3 style="margin:0">${p.title}${p.status==='draft'? ' <span class="tag">Draft</span>':''}</h3>
+    //       <div class="meta">${formatDate(p.createdAt)} ・ ${(p.tags||[]).map(t=>`<span class="tag">#${t}</span>`).join(' ')}</div>
+    //       <div>${mdLite(p.content||'')}</div>
+    //       ${adminMode ? `
+    //         <div style="display:flex; gap:8px; margin-top:6px">
+    //           <button class="btn" data-edit="${p.id}">編輯</button>
+    //           <button class="btn" data-del="${p.id}">刪除</button>
+    //           <button class="btn" data-toggle-status="${p.id}">${p.status==='published'?'設為 Draft':'發佈'}</button>
+    //         </div>`: ''}
+    //     </article>
+    //   `).join('');
 
-      if(adminMode){
-        // 綁定管理按鈕事件
-        $$('[data-del]').forEach(b=> b.onclick = () => removePost(b.dataset.del));
-        $$('[data-edit]').forEach(b=> b.onclick = () => fillForm(posts.find(p=>p.id===b.dataset.edit)) );
-        $$('[data-toggle-status]').forEach(b=> b.onclick = () => {
-          const t = posts.find(p=>p.id===b.dataset.toggleStatus);
-          t.status = t.status==='published' ? 'draft' : 'published';
-          savePosts(posts); renderPosts();
-        });
-      }
-    }
+    //   if(adminMode){
+    //     // 綁定管理按鈕事件
+    //     $$('[data-del]').forEach(b=> b.onclick = () => removePost(b.dataset.del));
+    //     $$('[data-edit]').forEach(b=> b.onclick = () => fillForm(posts.find(p=>p.id===b.dataset.edit)) );
+    //     $$('[data-toggle-status]').forEach(b=> b.onclick = () => {
+    //       const t = posts.find(p=>p.id===b.dataset.toggleStatus);
+    //       t.status = t.status==='published' ? 'draft' : 'published';
+    //       savePosts(posts); renderPosts();
+    //     });
+    //   }
+    // }
 
-    searchEl.addEventListener('input', renderPosts);
-    sortEl.addEventListener('change', renderPosts);
+    // searchEl.addEventListener('input', renderPosts);
+    // sortEl.addEventListener('change', renderPosts);
 
     // 匯出 / 匯入 JSON
     // $('#exportBtn').onclick = () => {
@@ -165,7 +165,7 @@
        Typing Effect
        =============================== */
     const typingEl = $('#typing');
-    const words = ['前端工程 / RWD', '資料可視化 / Dashboard', '自動化與系統整合', 'C# / ASP.NET 後端'];
+    const words = ['前端開發(JS / HTML / CCS / ASP.NET)', '後端開發(C# / VB.NET)', '自動化與系統整合'];
     let wi = 0, ci = 0, deleting = false;
     function typeLoop(){
       const w = words[wi % words.length];
@@ -216,5 +216,5 @@
        Init
        =============================== */
     document.getElementById('year').textContent = new Date().getFullYear();
-    renderPosts();
+    //renderPosts();
     typeLoop();

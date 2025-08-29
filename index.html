@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的履歷網站｜Portfolio & Blog</title>
+  <meta name="description" content="個人履歷、技能展示、Side Project 清單與部落格（含本地 CMS）。" />
+
+  <!-- 外部 CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="nav container">
+      <div class="brand">Chen Wei Lin<span class="dot">.</span></div>
+      <nav class="nav-links">
+        <a href="#about">About Me</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Side Projects</a>
+        <a href="#blog">Blog</a>
+        <button id="themeToggle" class="btn" aria-label="切換主題">🌗 主題</button>
+        <button id="adminToggle" class="btn" aria-label="切換管理模式">🛠️ 管理</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="hero-card reveal">
+      <div>
+        <h1 class="title">你好，我是 <span style="color:var(--primary)">Wei</span></h1>
+        <div class="subtitle">我專注於 <span id="typing" class="typing"></span></div>
+        <p>具備豐富的軟體開發與系統整合經驗，精通 C#、VB.NET、ASP.NET 等後端技術，熟悉關聯式資料庫管理與性能優化，能設計並維護穩定高效的後端架構，具備跨系統整合能力，熟悉使用 WebService、MQTT、WCF 
+            等技術進行資料交換，並能將既有商業邏輯有效遷移至現代化後端系統，同時能開發自動化工具與管理平台以提升生產效率與降低維護成本。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#projects">查看作品</a>
+          <a class="btn" href="#blog">閱讀文章</a>
+          <a class="btn" href="mailto:giroro09033@gmail.com">聯絡我</a>
+        </div>
+      </div>
+      <div>
+        <img src="photo/article-67004df4200bb7.13068642.jpg" alt="個人形象配圖" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="container reveal">
+    <h2 class="section-title">About Me</h2>
+    <div class="card">
+      <p>5+ 年軟體工程經驗，擁有後端開發與系統整合經驗，精通C#、VB.NET、ASP.NET，能優化流程、整合跨系統並開發自動化工具提升效率。同時正在學習前端技術（JavaScript、HTML、CSS）以拓展全端能力。</p>
+      <ul>
+        <li>強項：C#、ASP.NET、WinForms、Oracle SQL、PL/SQL、MQTT、MSMQ、Web Service、OpenCV</li>
+        <li>近期：JavaScript / HTML / CSS</li>
+        <li>興趣：跑步、羽球、與朋友聚會</li>
+      </ul>
+    </div>
+  </section>
+  
+<!-- Education & Experience -->
+<section id="experience" class="container reveal">
+  <h2 class="section-title">學歷與經歷</h2>
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+    
+    <!-- Education -->
+    <div class="card">
+      <h3 style="margin-top:0">🎓 學歷</h3>
+      <ul>
+        <li>
+          <strong>國立 XXX 大學</strong> — 資訊工程學系<br/>
+          <small>2012 - 2016</small>
+        </li>
+        <li>
+          <strong>YYY 高中</strong> — 資訊科<br/>
+          <small>2009 - 2012</small>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Experience -->
+    <div class="card">
+      <h3 style="margin-top:0">💼 經歷</h3>
+      <ul>
+        <li>
+          <strong>ABC 科技股份有限公司</strong> — 資深軟體工程師<br/>
+          <small>2020 - 至今</small><br/>
+          <span class="muted">專注於系統整合、自動化工具與後端開發</span>
+        </li>
+        <li>
+          <strong>DEF 自動化公司</strong> — 軟體工程師<br/>
+          <small>2016 - 2020</small><br/>
+          <span class="muted">工廠自動化系統開發與維護</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+  <!-- Skills -->
+  <section id="skills" class="container reveal">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid skills">
+      <div class="card skill-item">
+        <div>Frond-End</div>
+        <div class="bar"><span data-skill="65"></span></div>
+        <small class="muted">HTML / CSS / JavaScript</small>
+      </div>
+      <div class="card skill-item">
+        <div>Back-End</div>
+        <div class="bar"><span data-skill="88"></span></div>
+        <small class="muted">C#/VB.NET</small>
+      </div>
+      <div class="card skill-item">
+        <div>DataBase</div>
+        <div class="bar"><span data-skill="90"></span></div>
+        <small class="muted">Oracle SQL / PL/SQL</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="container reveal">
+    <h2 class="section-title">Side Projects</h2>
+    <div class="grid projects">
+      <article class="card project">
+        <img src="photo/光譜儀UI.jpg" alt="Trello Lite" />
+        <h4>光譜儀數據可視化與控制 UI</h4>
+        <p>調用AvaSpec SDK讀取光譜儀所量測到的頻譜資料來進行資料處理以及IO控制機台外部元件，使用C#程式語言來撰寫操作介面，並利用Winform 建立光譜儀UI。</p>
+        <div class="tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+        </div>
+      </article>
+      <article class="card project">
+        <img src="https://picsum.photos/seed/proj2/800/500" alt="Dashboard" />
+        <h4>Factory Dashboard</h4>
+        <p>生產線監控儀表板，圖表與篩選（假資料）。</p>
+        <div class="tags">
+          <span class="tag">Charts</span><span class="tag">RWD</span>
+        </div>
+      </article>
+      <article class="card project">
+        <img src="https://picsum.photos/seed/proj3/800/500" alt="Blog CMS" />
+        <h4>Blog CMS</h4>
+        <p>這個網站正在使用的本地 CMS：Draft / 發佈 / 編輯 / 刪除。</p>
+        <div class="tags">
+          <span class="tag">LocalStorage</span><span class="tag">SPA</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="container reveal">
+    <h2 class="section-title">部落格</h2>
+    <div class="card" style="margin-bottom:12px">
+      <div class="blog-controls">
+        <input id="search" class="input" placeholder="搜尋標題或標籤..." />
+        <select id="sort" class="input" style="max-width:220px">
+          <option value="newest">排序：最新</option>
+          <option value="oldest">排序：最舊</option>
+          <option value="title">排序：標題</option>
+        </select>
+        <button class="btn" id="exportBtn">匯出 JSON</button>
+        <input id="importFile" type="file" accept="application/json" style="display:none" />
+        <button class="btn" id="importBtn">匯入 JSON</button>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="card" style="display:none; margin-bottom:12px">
+      <h3 style="margin-top:0">🛠️ 管理面板</h3>
+      <form id="postForm" class="grid" style="grid-template-columns:1fr 1fr; gap:12px">
+        <input class="input" name="title" placeholder="標題" required />
+        <input class="input" name="tags" placeholder="標籤（用 , 分隔）" />
+        <input class="input" name="cover" placeholder="封面圖片 URL（可選）" />
+        <select class="input" name="status">
+          <option value="published">Published</option>
+          <option value="draft">Draft</option>
+        </select>
+        <textarea class="input" name="content" placeholder="內容（支援 Markdown 子集）" style="grid-column:1/-1"></textarea>
+        <div style="display:flex; gap:8px; grid-column:1/-1">
+          <button class="btn" type="submit">儲存</button>
+          <button class="btn" type="button" id="resetForm">清空</button>
+        </div>
+        <input type="hidden" name="id" />
+      </form>
+    </div>
+    <div id="posts" class="posts"></div>
+  </section>
+
+  <footer class="container">© <span id="year"></span> Wei — Portfolio & Blog. Built with HTML/CSS/JS.</footer>
+
+  <!-- 外部 JS -->
+  <script src="js/main.js"></script>
+</body>
+</html>

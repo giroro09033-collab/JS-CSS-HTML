@@ -7,32 +7,32 @@
     const $ = (s, p=document) => p.querySelector(s);
     const $$ = (s, p=document) => [...p.querySelectorAll(s)];
 
-    function loadPosts(){
-      const raw = localStorage.getItem(STORE_KEY);
-      if(!raw){
-        const demo = [
-          { id: crypto.randomUUID(), title:'用 JavaScript 打造本地 CMS', tags:['javascript','localstorage'], cover:'https://picsum.photos/seed/blog1/800/480', content:'示範如何使用 LocalStorage 建立可新增/編輯/刪除的文章系統。', status:'published', createdAt: Date.now()-86400000*3 },
-          { id: crypto.randomUUID(), title:'前端作品集該怎麼呈現？', tags:['portfolio','career'], cover:'https://picsum.photos/seed/blog2/800/480', content:'聚焦「可用性、完整度、與可量化成果」。本文示範卡片式設計與 RWD。', status:'published', createdAt: Date.now()-86400000*2 },
-          { id: crypto.randomUUID(), title:'暗色 / 亮色主題切換心得', tags:['ui','theme'], cover:'https://picsum.photos/seed/blog3/800/480', content:'用 CSS 變數與 data-theme 實作，並記錄到 localStorage。', status:'draft', createdAt: Date.now()-86400000 }
-        ];
-        localStorage.setItem(STORE_KEY, JSON.stringify(demo));
-        return demo;
-      }
-      try { return JSON.parse(raw); } catch { return []; }
-    }
-    function savePosts(posts){ localStorage.setItem(STORE_KEY, JSON.stringify(posts)); }
+    // function loadPosts(){
+    //   const raw = localStorage.getItem(STORE_KEY);
+    //   if(!raw){
+    //     const demo = [
+    //       { id: crypto.randomUUID(), title:'用 JavaScript 打造本地 CMS', tags:['javascript','localstorage'], cover:'https://picsum.photos/seed/blog1/800/480', content:'示範如何使用 LocalStorage 建立可新增/編輯/刪除的文章系統。', status:'published', createdAt: Date.now()-86400000*3 },
+    //       { id: crypto.randomUUID(), title:'前端作品集該怎麼呈現？', tags:['portfolio','career'], cover:'https://picsum.photos/seed/blog2/800/480', content:'聚焦「可用性、完整度、與可量化成果」。本文示範卡片式設計與 RWD。', status:'published', createdAt: Date.now()-86400000*2 },
+    //       { id: crypto.randomUUID(), title:'暗色 / 亮色主題切換心得', tags:['ui','theme'], cover:'https://picsum.photos/seed/blog3/800/480', content:'用 CSS 變數與 data-theme 實作，並記錄到 localStorage。', status:'draft', createdAt: Date.now()-86400000 }
+    //     ];
+    //     localStorage.setItem(STORE_KEY, JSON.stringify(demo));
+    //     return demo;
+    //   }
+    //   try { return JSON.parse(raw); } catch { return []; }
+    // }
+    // function savePosts(posts){ localStorage.setItem(STORE_KEY, JSON.stringify(posts)); }
 
-    let posts = loadPosts();
+    // let posts = loadPosts();
 
-    function upsertPost(data){
-      if(data.id){
-        posts = posts.map(p => p.id===data.id? {...p, ...data}: p);
-      } else {
-        posts.unshift({ ...data, id: crypto.randomUUID(), createdAt: Date.now() });
-      }
-      savePosts(posts); renderPosts();
-    }
-    function removePost(id){ posts = posts.filter(p=>p.id!==id); savePosts(posts); renderPosts(); }
+    // function upsertPost(data){
+    //   if(data.id){
+    //     posts = posts.map(p => p.id===data.id? {...p, ...data}: p);
+    //   } else {
+    //     posts.unshift({ ...data, id: crypto.randomUUID(), createdAt: Date.now() });
+    //   }
+    //   savePosts(posts); renderPosts();
+    // }
+    // function removePost(id){ posts = posts.filter(p=>p.id!==id); savePosts(posts); renderPosts(); }
 
     /* ===============================
        Blog 列表渲染 + 搜尋 / 排序
@@ -98,25 +98,25 @@
     sortEl.addEventListener('change', renderPosts);
 
     // 匯出 / 匯入 JSON
-    $('#exportBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `blog-posts-${Date.now()}.json`;
-      a.click(); URL.revokeObjectURL(a.href);
-    };
-    $('#importBtn').onclick = () => $('#importFile').click();
-    $('#importFile').addEventListener('change', (e)=>{
-      const file = e.target.files?.[0]; if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if(Array.isArray(data)) { posts = data; savePosts(posts); renderPosts(); }
-        } catch(err){ alert('匯入失敗：JSON 格式錯誤'); }
-      };
-      reader.readAsText(file);
-    });
+    // $('#exportBtn').onclick = () => {
+    //   const blob = new Blob([JSON.stringify(posts, null, 2)], { type: 'application/json' });
+    //   const a = document.createElement('a');
+    //   a.href = URL.createObjectURL(blob);
+    //   a.download = `blog-posts-${Date.now()}.json`;
+    //   a.click(); URL.revokeObjectURL(a.href);
+    // };
+    // $('#importBtn').onclick = () => $('#importFile').click();
+    // $('#importFile').addEventListener('change', (e)=>{
+    //   const file = e.target.files?.[0]; if(!file) return;
+    //   const reader = new FileReader();
+    //   reader.onload = () => {
+    //     try {
+    //       const data = JSON.parse(reader.result);
+    //       if(Array.isArray(data)) { posts = data; savePosts(posts); renderPosts(); }
+    //     } catch(err){ alert('匯入失敗：JSON 格式錯誤'); }
+    //   };
+    //   reader.readAsText(file);
+    // });
 
     /* ===============================
        Admin Panel
